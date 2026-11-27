@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { A, Footer, Nav } from './shared'
+import { A, Footer } from './shared'
+import Backdrop from './backdrop/Backdrop'
 
 type Shot = { src: string; alt: string; kind: 'phone' | 'tile' | 'wide' | 'reel' | 'short' | 'journey'; w: number; h: number; href?: string; video?: boolean; poster?: string; sound?: boolean }
 
@@ -262,7 +263,7 @@ function Shots({ shots, captions, skipPhones, contentLinks }: { shots: Shot[]; c
 
 function Case({ p }: { p: Project }) {
   return (
-    <article id={p.id} className="case">
+    <article id={p.id} className="case glass">
       <h3 className="case-title">{p.title}</h3>
       <p className="case-kind">{p.kind}</p>
       <p className="case-summary">{p.summary}</p>
@@ -315,38 +316,42 @@ function Case({ p }: { p: Project }) {
 
 export default function Portfolio() {
   return (
-    <main className="page page-wide">
-      <Nav page="portfolio" />
+    <div className="home pf-page">
+      <div className="backdrop-fixed"><Backdrop /></div>
+      <main className="home-cards pf-cards">
+        <header className="glass cv-title">
+          <a href="/" className="banner-name">Kim Angkasirisan</a>
+          <h1>Portfolio</h1>
+          <ul className="toc">
+            {groups.map((g) => <li key={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}
+            <li><a href="#open-source">Open source</a></li>
+          </ul>
+        </header>
 
-      <header className="intro">
-        <h1>Portfolio</h1>
-        <ul className="toc">
-          {groups.map((g) => <li key={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}
-          <li><a href="#open-source">Open source</a></li>
-        </ul>
-      </header>
+        {groups.map((g) => (
+          <section key={g.id} id={g.id} className="pf-group">
+            <h2 className="pf-group-name">{g.name}</h2>
+            {g.projects.map((p) => <Case key={p.id} p={p} />)}
+          </section>
+        ))}
 
-      {groups.map((g) => (
-        <section key={g.id} id={g.id} className="group">
-          <h2 className="group-name">{g.name}</h2>
-          {g.projects.map((p) => <Case key={p.id} p={p} />)}
+        <section id="open-source" className="glass">
+          <h2>Open source and side projects</h2>
+          <p className="group-intro">Small things I build to learn, mostly with AI agents</p>
+          <ul className="list">
+            {openSource.map((p) => (
+              <li key={p.name}>
+                <A href={p.href}>{p.name}</A>
+                <span className="meta">{p.text}</span>
+              </li>
+            ))}
+          </ul>
         </section>
-      ))}
 
-      <section id="open-source" className="group">
-        <h2 className="group-name">Open source and side projects</h2>
-        <p className="group-intro">Small things I build to learn, mostly with AI agents</p>
-        <ul className="list">
-          {openSource.map((p) => (
-            <li key={p.name}>
-              <A href={p.href}>{p.name}</A>
-              <span className="meta">{p.text}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <Footer />
-    </main>
+        <section className="glass cv-foot">
+          <Footer />
+        </section>
+      </main>
+    </div>
   )
 }

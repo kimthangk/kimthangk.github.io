@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Backdrop from './backdrop/Backdrop'
 
 export const EMAIL = 'thanakornangkasirisan@gmail.com'
 
@@ -12,6 +13,23 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
 }
 
 export type Page = 'home' | 'portfolio' | 'cv'
+
+/** The top of Portfolio and CV: a strip of the Home scene, fixed, with the page title on a glass card; the page (.sheet) scrolls up over it */
+export function Banner({ title, wide }: { title: string; wide?: boolean }) {
+  return (
+    <>
+      <div className="banner-scene"><Backdrop /></div>
+      <header className="banner">
+        <div className={`banner-inner${wide ? ' banner-wide' : ''}`}>
+          <div className="banner-card glass">
+            <a href="/" className="banner-name">Kim Angkasirisan</a>
+            <h1>{title}</h1>
+          </div>
+        </div>
+      </header>
+    </>
+  )
+}
 
 export function Nav({ page }: { page: Page }) {
   if (page === 'home') return null

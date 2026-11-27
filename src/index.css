@@ -271,25 +271,150 @@ video { max-width: 100%; height: auto; }
 .profile-btn { margin: 14px 0 4px; }
 .ig-shot { display: block; max-width: 520px; margin-top: 14px; }
 .ig-shot img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
-/* Home: the first screen is the city-tour backdrop from the LeWell theme for Claude,
-   with the intro on a glass card near the top so Lewy stays in view below it */
-.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1a1430; display: flex; justify-content: center; align-items: center; padding: 0 16px; }
+/* Home: the city-tour backdrop from the LeWell theme for Claude stays fixed behind the
+   page; the intro card fills the first screen and the other sections scroll over it as
+   glass cards */
+body:has(.home) { background: #1a1430; }
+.home { position: relative; }
+.backdrop-fixed { position: fixed; inset: 0; z-index: 0; background: #1a1430; }
 .backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.hero-card { position: relative; width: 100%; max-width: 600px; display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: center;
-  padding: 22px 26px; border-radius: 22px; color: #f4f1ea;
-  background: rgba(20, 24, 38, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.12); }
-.hero-card .photo { grid-row: span 3; width: 116px; height: 116px; margin: 0; }
-.hero-card h1 { color: #fff; font-size: 1.6rem; margin: 0 0 4px; }
-.hero-card p { color: #e6e2d8; margin: 0; }
-.hero-card a { color: #b6e6a4; }
-.hero-card .socials { margin-top: 12px; }
+.hero, .home-cards { position: relative; z-index: 1; }
+.hero { height: 100svh; min-height: 560px; display: flex; justify-content: center; align-items: center; padding: 0 16px; }
+.glass { border-radius: 22px; color: #f4f1ea; background: rgba(20, 24, 38, 0.58); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.12); }
+.glass h1, .glass h2 { color: #fff; }
+.glass p, .glass .list li { color: #e6e2d8; }
+.glass a { color: #f4f1ea; text-decoration-color: rgba(244, 241, 234, 0.4); text-underline-offset: 3px; }
+.glass a:hover { text-decoration-color: #f4f1ea; }
+.glass .meta { color: #b9b4c4; }
+.glass .list li { border-top-color: rgba(255, 255, 255, 0.12); }
+.glass .card { border-color: rgba(255, 255, 255, 0.12); }
+.hero-card { width: 100%; max-width: 460px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 28px 26px 24px; }
+.hero-card .photo { width: 140px; height: 140px; margin: 0 0 16px; }
+.hero-card h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.hero-card p { margin: 0; }
+.hero-card .socials { margin-top: 14px; justify-content: center; }
 .hero-card .socials a { color: #f4f1ea; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
+.home-cards { max-width: 640px; margin: 0 auto; padding: 0 16px 12svh; display: flex; flex-direction: column; gap: 24px; }
+.home-cards section { margin: 0; padding: 26px 28px; }
+.home-cards h2 { margin-top: 0; }
 @media (max-width: 600px) {
-  .hero { background: #1a1430; }
   .backdrop { top: auto; height: 80%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
-  .hero-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 16px; }
-  .hero-card .photo { grid-row: auto; width: 88px; height: 88px; margin-bottom: 10px; }
+  .hero-card { padding: 20px 16px; }
+  .hero-card .photo { width: 104px; height: 104px; margin-bottom: 12px; }
   .hero-card h1 { font-size: 1.4rem; }
-  .hero-card .socials { justify-content: center; }
+  .home-cards section { padding: 20px 18px; }
 }
 .nowrap { white-space: nowrap; }
+/* Home: school logos like LinkedIn, and a cue to scroll past the first screen */
+.edu li { display: flex; gap: 14px; align-items: center; }
+.edu img { width: 48px; height: 48px; border-radius: 8px; flex: none; }
+.edu strong { color: #fff; font-weight: 500; }
+.hero { position: relative; }
+.scroll-cue { position: absolute; left: 50%; bottom: 22px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center;
+  border-radius: 50%; color: #f4f1ea; background: rgba(20, 24, 38, 0.55); border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); animation: cue 2.2s ease-in-out infinite; }
+.scroll-cue svg { width: 22px; height: 22px; }
+@keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue { animation: none; } }
+html { scroll-behavior: smooth; }
+.home-cards section { scroll-margin-top: 24px; }
+.org-head { display: flex; gap: 14px; align-items: center; }
+.org-head img { width: 48px; height: 48px; border-radius: 10px; flex: none; }
+.glass .org-head strong a { color: #fff; text-decoration: none; font-weight: 500; }
+.glass .org-head strong a:hover { text-decoration: underline; }
+.glass .card { margin-top: 16px; }
+.glass .site-btn { color: #f4f1ea; border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.06); text-decoration: none; }
+.glass .site-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.glass .app-badges { margin-top: 16px; }
+.org-head strong { font-size: 1.25rem; }
+/* Portfolio and CV: a strip of the Home scene stays fixed at the top and the cream page
+   (.sheet) scrolls up over it */
+.banner-scene { position: fixed; top: 0; left: 0; right: 0; height: 340px; z-index: 0; background: #1a1430; overflow: hidden; }
+.banner-scene .backdrop { position: absolute; inset: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; -webkit-mask-image: none; mask-image: none; }
+.banner { position: relative; z-index: 1; height: 340px; }
+.banner-inner { position: relative; max-width: 640px; height: 100%; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+.banner-card { padding: 16px 22px 18px; }
+.banner-name { display: inline-block; font-size: 0.92rem; color: #e6e2d8; text-decoration: none; margin-bottom: 2px; }
+.banner-name:hover { text-decoration: underline; }
+.banner-card h1 { margin: 0; color: #fff; }
+.sheet { position: relative; z-index: 1; background: var(--paper); border-radius: 24px 24px 0 0; margin-top: -24px; box-shadow: 0 -12px 30px -18px rgba(0, 0, 0, 0.5); }
+.after-banner { padding-top: 40px; }
+@media (max-width: 600px) {
+  .banner-scene, .banner { height: 220px; }
+  .banner-scene .backdrop { object-position: 50% 100%; }
+  .banner-inner { padding: 0 16px; }
+  .after-banner { padding-top: 28px; }
+}
+/* CV: the Home scene behind the page, every section on a glass card */
+.cv-cards { padding-top: 56px; }
+.cv-title { padding: 24px 28px; }
+.cv-title h1 { margin: 2px 0 10px; }
+.glass strong, .glass .pubs b, .glass dt { color: #fff; }
+.glass .date, .glass .skills dd, .glass .pubs li { color: #c9c4d2; }
+.glass .points li { color: #e6e2d8; }
+.glass .rows > li, .glass .pubs li, .glass .skills div { border-top-color: rgba(255, 255, 255, 0.12); }
+.cv-foot .foot { margin: 0; padding: 0; border: 0; color: #c9c4d2; }
+@media (max-width: 600px) { .cv-cards { padding-top: 32px; } .cv-title { padding: 20px 18px; } }
+@media print {
+  .backdrop-fixed { display: none; }
+  body:has(.home) { background: #fff; }
+  .glass { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: 0; box-shadow: none; padding: 0 !important; }
+  .glass, .glass * { color: #111 !important; }
+  .glass .rows > li, .glass .pubs li, .glass .skills div { border-top-color: #ddd; }
+}
+/* CV: compact like the PDF */
+.cv-cards { font-size: 15px; line-height: 1.5; }
+.cv-cards h1 { font-size: 1.6rem; }
+.cv-cards h2 { font-size: 1.05rem; margin-bottom: 10px; }
+.cv-cards .glass { padding: 20px 24px; }
+.cv-cards p { font-size: 15px; }
+.cv-cards .points li, .cv-cards .pubs li, .cv-cards .skills div { font-size: 14px; }
+.cv-cards .meta, .cv-cards .date { font-size: 13px; }
+.cv-cards .rows > li { padding: 10px 0; }
+.cv-cards .rows > li:first-child { padding-top: 0; }
+.cv-cards .points { margin-top: 4px; }
+.cv-cards .points li { margin: 2px 0; }
+.cv-cards .pubs li { padding: 7px 0 7px 20px; text-indent: -20px; }
+.cv-cards .skills div { grid-template-columns: 150px 1fr; padding: 6px 0; }
+.cv-cards .foot { font-size: 14px; }
+@media (max-width: 600px) { .cv-cards .glass { padding: 18px 16px; } .cv-cards .skills div { grid-template-columns: 1fr; gap: 2px; } }
+.loc { color: var(--muted); } .glass .loc { color: #c9c4d2; }
+/* CV sections drawn from cv.html: its classes, styled for the glass cards */
+.cv-src .row { display: flex; justify-content: space-between; gap: 14px; align-items: baseline; }
+.cv-src .org { font-weight: 600; color: #fff; }
+.cv-src .org a, .cv-src a b { color: #fff; }
+.cv-src .role { font-style: italic; color: #ece8df; font-size: 14px; }
+.cv-src .date { color: #c9c4d2; font-size: 13px; white-space: nowrap; }
+.cv-src .entry { padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.cv-src .entry:first-child { border-top: 0; padding-top: 0; }
+.cv-src .entry > div:not(.row):not(.role) { color: #e6e2d8; font-size: 14px; }
+.cv-src ul { margin: 4px 0 0; padding-left: 18px; }
+.cv-src li { margin: 2px 0; font-size: 14px; color: #e6e2d8; }
+.cv-src b { color: #fff; font-weight: 600; }
+.cv-src .pub { margin: 0; padding: 7px 0 7px 20px; text-indent: -20px; font-size: 14px; color: #c9c4d2; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.cv-src .pub:first-child { border-top: 0; padding-top: 0; }
+.cv-src .me { font-weight: 600; color: #fff; }
+.cv-src > div > div:not(.entry):not(.row) { font-size: 14px; color: #e6e2d8; padding: 5px 0; }
+.cv-src > div > .row { font-size: 14px; color: #e6e2d8; padding: 5px 0; }
+.cv-contact { font-size: 13px; color: #c9c4d2 !important; margin-top: 10px !important; }
+@media (max-width: 600px) { .cv-src .row { flex-direction: column; gap: 0; } }
+/* CV: as wide as the PDF's text block so lines and dates scan like the page */
+.cv-cards { max-width: 900px; }
+/* Portfolio: the Home scene behind the page, a wide glass card per project */
+.pf-cards { max-width: 640px; }
+.pf-group { display: flex; flex-direction: column; gap: 24px; margin: 0; scroll-margin-top: 24px; }
+.pf-group-name { align-self: flex-start; color: #fff; font-size: 0.95rem; margin: 20px 0 0; padding: 6px 14px; border-radius: 999px; background: rgba(20, 24, 38, 0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.14); }
+.pf-cards .case.glass { margin: 0; padding: 28px 30px; border-top: 1px solid rgba(255, 255, 255, 0.12); scroll-margin-top: 24px; }
+.pf-cards .case-title { color: #fff; margin-top: 0; }
+.pf-cards .case-kind, .pf-cards .case-note, .pf-cards figcaption, .pf-cards .group-intro { color: #c9c4d2; }
+.pf-cards .case-summary { color: #ece8df; max-width: none; }
+.pf-cards .case-facts { grid-template-columns: 1fr; gap: 14px; }
+.pf-cards .case-facts div { border-top-color: rgba(255, 255, 255, 0.3); }
+.pf-cards .case-facts dd, .pf-cards .case-facts li { color: #e6e2d8; }
+.pf-cards .toc { margin-top: 12px; }
+.pf-cards .phone, .pf-cards .nine, .pf-cards .short, .pf-cards .tile, .pf-cards .card, .pf-cards .ig-shot img, .pf-cards .paper-thumb img { border-color: rgba(255, 255, 255, 0.14); }
+.pf-cards .nine { background: rgba(255, 255, 255, 0.14); }
+.pf-cards .app-row, .pf-cards .content-row { max-width: none; }
+@media (max-width: 760px) { .pf-cards .case-facts { grid-template-columns: 1fr; gap: 14px; } }
+@media (max-width: 600px) { .pf-cards .case.glass { padding: 20px 16px; } }
+.home-cards section.pf-group { padding: 0; }
