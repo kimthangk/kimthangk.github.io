@@ -271,12 +271,25 @@ video { max-width: 100%; height: auto; }
 .profile-btn { margin: 14px 0 4px; }
 .ig-shot { display: block; max-width: 520px; margin-top: 14px; }
 .ig-shot img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
-/* Home: the intro fills the first screen, LeWell starts below the fold */
-.hero { min-height: calc(100svh - 128px); display: flex; flex-direction: column; justify-content: center; margin-bottom: 0; }
-.hero .photo { width: 200px; height: 200px; margin-bottom: 28px; }
+/* Home: the first screen is the city-tour backdrop from the LeWell theme for Claude,
+   with the intro on a glass card near the top so Lewy stays in view below it */
+.hero { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1a1430; display: flex; justify-content: center; align-items: center; padding: 0 16px; }
+.backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+.hero-card { position: relative; width: 100%; max-width: 600px; display: grid; grid-template-columns: auto 1fr; column-gap: 22px; align-items: center;
+  padding: 22px 26px; border-radius: 22px; color: #f4f1ea;
+  background: rgba(20, 24, 38, 0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.12); }
+.hero-card .photo { grid-row: span 3; width: 116px; height: 116px; margin: 0; }
+.hero-card h1 { color: #fff; font-size: 1.6rem; margin: 0 0 4px; }
+.hero-card p { color: #e6e2d8; margin: 0; }
+.hero-card a { color: #b6e6a4; }
+.hero-card .socials { margin-top: 12px; }
+.hero-card .socials a { color: #f4f1ea; background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.18); }
 @media (max-width: 600px) {
-  .hero { min-height: calc(100svh - 80px); }
-  .hero .photo { width: 168px; height: 168px; }
+  .hero { background: #1a1430; }
+  .backdrop { top: auto; height: 80%; -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .hero-card { grid-template-columns: 1fr; justify-items: center; text-align: center; padding: 18px 16px; }
+  .hero-card .photo { grid-row: auto; width: 88px; height: 88px; margin-bottom: 10px; }
+  .hero-card h1 { font-size: 1.4rem; }
+  .hero-card .socials { justify-content: center; }
 }
-.hero { align-items: center; text-align: center; }
-.hero .socials { justify-content: center; }
+.nowrap { white-space: nowrap; }

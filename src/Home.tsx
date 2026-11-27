@@ -1,18 +1,22 @@
-import { A, Nav, Socials, papers } from './shared'
+import { A, Socials, papers } from './shared'
+import Backdrop from './backdrop/Backdrop'
 
 export default function Home() {
   return (
-    <main className="page">
-      <Nav page="home" />
-
-      <header className="intro hero">
+    <>
+    <header className="hero">
+      <Backdrop />
+      <div className="hero-card intro">
         <img className="photo" src="/img/portrait.webp" alt="Kim Angkasirisan" width="800" height="782" />
         <h1>Thanakorn (Kim) Angkasirisan</h1>
         <p>
-          I'm an interdisciplinary researcher and the co-founder of <A href="https://lewell.app">LeWell</A>
+          Interdisciplinary Researcher &amp; <span className="nowrap">Co&#8209;Founder of <A href="https://lewell.app">LeWell</A></span>
         </p>
         <Socials />
-      </header>
+      </div>
+    </header>
+
+    <main className="page">
 
       <section>
         <h2>LeWell</h2>
@@ -35,5 +39,6 @@ export default function Home() {
       </section>
 
     </main>
+    </>
   )
 }
