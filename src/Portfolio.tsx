@@ -172,7 +172,7 @@ function AppBadges() {
   return (
     <div className="app-badges">
       <a href="https://lewell.app" target="_blank" rel="noopener noreferrer" className="site-btn">
-        <img src="/badges/lewell-icon.svg" alt="" width="22" height="22" />
+        <img src="/badges/lewell-icon.webp" alt="" width="22" height="22" />
         Website
       </a>
       <a href="https://apps.apple.com/app/lewell-learn-to-live-well/id6767083408" target="_blank" rel="noopener noreferrer" className="site-btn">

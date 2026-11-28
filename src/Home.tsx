@@ -31,7 +31,7 @@ export default function Home() {
     <main className="home-cards">
       <section className="glass" id="startup">
         <div className="org-head">
-          <img src="/badges/lewell-icon.svg" alt="" width="48" height="48" />
+          <img src="/badges/lewell-icon.webp" alt="" width="48" height="48" />
           <strong><A href="https://lewell.app">LeWell</A></strong>
         </div>
         <a href="https://lewell.app" target="_blank" rel="noopener noreferrer" className="card-link">
