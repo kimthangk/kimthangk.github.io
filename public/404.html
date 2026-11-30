@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found</title>
+<script>
+  // Shared links to the CV PDF sometimes arrive changed: "#view=Fit" encoded as
+  // "%23view=Fit", the name lowercased, or a slash added. Send any of those to the PDF.
+  (function () {
+    var path = decodeURIComponent(location.pathname).toLowerCase();
+    if (path.indexOf('thanakorn-angkasirisan-cv') !== -1 || /\/cv\.pdf\/?$/.test(path)) {
+      location.replace('/cv/Thanakorn-Angkasirisan-CV.pdf#view=Fit');
+    }
+  })();
+</script>
+<style>
+  :root { --bg: #1a1430; --fg: #f4f1ea; --muted: #c9c3d6; --link: #b6e6a4; }
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--bg); color: var(--fg); font: 17px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; display: grid; place-items: center; padding: 0 16px; text-align: center; }
+  h1 { font-size: 26px; margin: 0 0 8px; }
+  p { margin: 0; color: var(--muted); }
+  a { color: var(--link); }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Page not found</h1>
+    <p><a href="/">Go to Kim Angkasirisan's home page</a></p>
+  </main>
+</body>
+</html>
