@@ -70,15 +70,6 @@ export function Socials() {
   )
 }
 
-export function Footer() {
-  return (
-    <footer className="foot">
-      <span>Interested in collaborating? Reach out at <A href={`mailto:${EMAIL}`}>{EMAIL}</A></span>
-      <span>Bangkok, Thailand</span>
-    </footer>
-  )
-}
-
 export const papers = [
   { title: 'MIKE: A mechanistic interpretability knowledge editing method for large language models', venue: 'Information Processing & Management', year: '2027', href: 'https://doi.org/10.1016/j.ipm.2026.105292' },
   { title: 'Spirituality and psychological well-being of adults with a history of child abuse by Catholic clergy: A systematic review', venue: 'Journal of Religion and Health', year: '2025', href: 'https://doi.org/10.1007/s10943-025-02379-3' },

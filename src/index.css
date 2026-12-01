@@ -113,17 +113,6 @@ section > p { color: var(--muted); }
 .list li:first-child { border-top: 0; padding-top: 0; }
 .meta { display: block; font-size: 0.92rem; color: var(--muted); }
 
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 72px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
-  font-size: 0.95rem;
-  color: var(--muted);
-}
 
 /* Nav */
 .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: -40px 0 48px; font-size: 0.98rem; }
@@ -353,7 +342,6 @@ html { scroll-behavior: smooth; }
 .glass .date, .glass .skills dd, .glass .pubs li { color: #c9c4d2; }
 .glass .points li { color: #e6e2d8; }
 .glass .rows > li, .glass .pubs li, .glass .skills div { border-top-color: rgba(255, 255, 255, 0.12); }
-.cv-foot .foot { margin: 0; padding: 0; border: 0; color: #c9c4d2; }
 @media (max-width: 600px) { .cv-cards { padding-top: 32px; } .cv-title { padding: 20px 18px; } }
 @media print {
   .backdrop-fixed { display: none; }
@@ -376,7 +364,6 @@ html { scroll-behavior: smooth; }
 .cv-cards .points li { margin: 2px 0; }
 .cv-cards .pubs li { padding: 7px 0 7px 20px; text-indent: -20px; }
 .cv-cards .skills div { grid-template-columns: 150px 1fr; padding: 6px 0; }
-.cv-cards .foot { font-size: 14px; }
 @media (max-width: 600px) { .cv-cards .glass { padding: 18px 16px; } .cv-cards .skills div { grid-template-columns: 1fr; gap: 2px; } }
 .loc { color: var(--muted); } .glass .loc { color: #c9c4d2; }
 /* CV sections drawn from cv.html: its classes, styled for the glass cards */

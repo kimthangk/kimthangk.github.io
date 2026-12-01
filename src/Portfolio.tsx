@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { A, Footer } from './shared'
+import { A } from './shared'
 import Backdrop from './backdrop/Backdrop'
 
 type Shot = { src: string; alt: string; kind: 'phone' | 'tile' | 'wide' | 'reel' | 'short' | 'journey'; w: number; h: number; href?: string; video?: boolean; poster?: string; sound?: boolean }
@@ -346,10 +346,6 @@ export default function Portfolio() {
               </li>
             ))}
           </ul>
-        </section>
-
-        <section className="glass cv-foot">
-          <Footer />
         </section>
       </main>
     </div>
