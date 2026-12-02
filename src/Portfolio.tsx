@@ -70,7 +70,7 @@ const groups: Group[] = [
           </ul>
         ),
         note: 'Supported by the Claude for Startups program and an ElevenLabs Startup Grant',
-        cover: { src: '/img/lewell-card.webp', alt: 'LeWell: living well is a skill. Get better at what matters to you', href: 'https://lewell.app' },
+        cover: { src: '/img/lewell-card-iphone.webp', alt: 'LeWell: Get better at what matters to you, with the app’s Joy journey on an iPhone', href: 'https://lewell.app' },
         captions: {
           journey: 'The app in use, next to six of its journeys (sleep, joy, metabolism, calm, habits and reframing) and the lesson, review and practice inside a topic',
           phone: 'The app in use: a journey, then a lesson that explains the science, a review question and a practice',
@@ -320,7 +320,7 @@ export default function Portfolio() {
       <div className="backdrop-fixed"><Backdrop /></div>
       <main className="home-cards pf-cards">
         <header className="glass cv-title">
-          <a href="/" className="banner-name">Kim Angkasirisan</a>
+          <a href="/" className="banner-name">Thanakorn Angkasirisan</a>
           <h1>Portfolio</h1>
           <ul className="toc">
             {groups.map((g) => <li key={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}

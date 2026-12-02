@@ -35,7 +35,7 @@ export default function Home() {
           <strong><A href="https://lewell.app">LeWell</A></strong>
         </div>
         <a href="https://lewell.app" target="_blank" rel="noopener noreferrer" className="card-link">
-          <img className="card" src="/img/lewell-card.webp" alt="LeWell: living well is a skill. Get better at what matters to you" loading="lazy" width="1200" height="630" />
+          <img className="card" src="/img/lewell-card-iphone.webp" alt="LeWell: Get better at what matters to you, with the app’s Joy journey on an iPhone" loading="lazy" width="1200" height="630" />
         </a>
         <div className="app-badges">
           <a href="https://apps.apple.com/app/lewell-learn-to-live-well/id6767083408" target="_blank" rel="noopener noreferrer" className="site-btn">
