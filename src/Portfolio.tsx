@@ -70,7 +70,7 @@ const groups: Group[] = [
           </ul>
         ),
         note: 'Supported by the Claude for Startups program and an ElevenLabs Startup Grant',
-        cover: { src: '/img/lewell-card-iphone.webp', alt: 'LeWell: Get better at what matters to you, with the app’s Joy journey on an iPhone', href: 'https://lewell.app' },
+        cover: { src: '/img/lewell-card-iphone-v2.webp', alt: 'LeWell: Get better at what matters to you, with the app’s Joy journey on an iPhone', href: 'https://lewell.app' },
         captions: {
           journey: 'The app in use, next to six of its journeys (sleep, joy, metabolism, calm, habits and reframing) and the lesson, review and practice inside a topic',
           phone: 'The app in use: a journey, then a lesson that explains the science, a review question and a practice',
