@@ -1,11 +1,10 @@
 import { A, Socials, papers } from './shared'
 import Backdrop from './backdrop/Backdrop'
 
-const degrees = [
-  { school: 'University of Oxford', degree: 'MSc Psychological Research', logo: 'oxford' },
-  { school: 'University College London', degree: 'MSc Health Psychology', logo: 'ucl' },
-  { school: 'Chulalongkorn University', degree: 'BSc Psychological Science', logo: 'chula' },
-  { school: 'The University of Queensland', degree: 'BA Psychology', logo: 'uq' },
+const funFacts = [
+  'I went to formal dinners at 22 Oxford colleges, then won a Cambridge knowledge quiz for Thai freshers. Then I withdrew from Cambridge',
+  'I’ve studied on three continents so far: at Chulalongkorn in Asia, Queensland in Australia, and UCL and Oxford in Europe',
+  'My Instagram gained over 100,000 followers in 40 days',
 ]
 
 export default function Home() {
@@ -23,12 +22,18 @@ export default function Home() {
         </p>
         <Socials />
       </div>
-      <a href="#startup" className="scroll-cue" aria-label="Scroll down">
+      <a href="#about" className="scroll-cue" aria-label="Scroll down">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
       </a>
     </header>
 
     <main className="home-cards">
+      <section className="glass" id="about">
+        <h2>About me</h2>
+        <p>I study what helps people live well, and build technology that helps them do it</p>
+        <p>My research spans psychology, population health, ethics and AI. At LeWell, I turn that kind of evidence into an app people can use every day</p>
+      </section>
+
       <section className="glass" id="startup">
         <div className="org-head">
           <img src="/badges/lewell-icon.webp" alt="" width="48" height="48" />
@@ -62,16 +67,10 @@ export default function Home() {
       </section>
 
       <section className="glass">
-        <h2>Education</h2>
-        <ul className="list edu">
-          {degrees.map((d) => (
-            <li key={d.school}>
-              <img src={`/img/edu-${d.logo}.webp`} alt="" width="48" height="48" loading="lazy" />
-              <div>
-                <strong>{d.school}</strong>
-                <span className="meta">{d.degree}</span>
-              </div>
-            </li>
+        <h2>Fun facts</h2>
+        <ul className="fun-facts">
+          {funFacts.map((f) => (
+            <li key={f}>{f}</li>
           ))}
         </ul>
       </section>

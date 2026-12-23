@@ -324,10 +324,9 @@ body:has(.home) { background: #1a1430; }
   .home-cards section { padding: 20px 18px; }
 }
 .nowrap { white-space: nowrap; }
-/* Home: school logos like LinkedIn, and a cue to scroll past the first screen */
-.edu li { display: flex; gap: 14px; align-items: center; }
-.edu img { width: 48px; height: 48px; border-radius: 8px; flex: none; }
-.edu strong { color: #fff; font-weight: 500; }
+.fun-facts { margin: 0; padding-left: 20px; color: #e6e2d8; }
+.fun-facts li + li { margin-top: 10px; }
+/* Home: a cue to scroll past the first screen */
 .hero { position: relative; }
 .scroll-cue { position: absolute; left: 50%; bottom: 22px; width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center;
   border-radius: 50%; color: #f4f1ea; background: rgba(20, 24, 38, 0.55); border: 1px solid rgba(255, 255, 255, 0.18);
