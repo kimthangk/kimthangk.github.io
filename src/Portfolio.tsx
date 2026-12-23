@@ -136,11 +136,11 @@ const groups: Group[] = [
       {
         id: 'emotion',
         title: 'Naturalistic emotion data and deep learning',
-        kind: 'Theory paper, Oxford, 2024',
+        kind: 'Theoretical review, Oxford, 2024',
         firstPage: { src: '/img/paper-psychres.webp', href: 'https://doi.org/10.1007/s00426-024-02068-y', w: 600, h: 797 },
-        summary: 'A theory paper arguing that deep learning on real-world, multimodal emotion data can help settle long-running disputes about what emotions are',
+        summary: 'A review of why theories of emotion still disagree, arguing that each relies on its own methods, and that real-world, multimodal data with deep learning could help compare them',
         role: 'Sole author',
-        novel: 'Proposes testing questions such as whether emotion categories are innate or learned with data on experience, context, physiology and behavior, and names the bottleneck: collecting that data together in everyday life',
+        novel: 'Points to measuring experience, context, physiology and behavior together, and names the bottleneck: collecting that data in everyday life',
         outcome: <>Published in <A href="https://doi.org/10.1007/s00426-024-02068-y"><i>Psychological Research</i></A> (2025)</>,
       },
       {
