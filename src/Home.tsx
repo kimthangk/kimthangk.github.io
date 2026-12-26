@@ -2,7 +2,7 @@ import { A, Socials, papers } from './shared'
 import Backdrop from './backdrop/Backdrop'
 
 const funFacts = [
-  'I went to formal dinners at 22 Oxford colleges, then won a Cambridge knowledge quiz for Thai freshers. Then I withdrew from Cambridge',
+  'I went to formal dinners at 23 Oxford colleges, then won a Cambridge knowledge quiz for Thai freshers. Then I withdrew from Cambridge',
   'I’ve studied on three continents so far: at Chulalongkorn in Asia, Queensland in Australia, and UCL and Oxford in Europe',
   'My Instagram gained over 100,000 followers in 40 days',
 ]
