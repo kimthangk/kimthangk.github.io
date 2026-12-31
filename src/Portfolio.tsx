@@ -205,7 +205,7 @@ const groups: Group[] = [
 ]
 
 const openSource = [
-  { name: 'openreply', href: 'https://github.com/diwennee/openreply', text: 'The open-source Manychat alternative (4.1K GitHub stars). Contributed two-link DM buttons, a follow gate and keyword replies to DMs' },
+  { name: 'openreply', href: 'https://github.com/diwennee/openreply', stars: '4.1K+ GitHub stars', text: 'The open-source Manychat alternative. Contributed two-link DM buttons, a follow gate and keyword replies to DMs' },
 ]
 
 function AppBadges() {
@@ -452,7 +452,7 @@ export default function Portfolio() {
           <ul className="list">
             {openSource.map((p) => (
               <li key={p.name}>
-                <A href={p.href}>{p.name}</A>
+                <A href={p.href}>{p.name}</A> ({p.stars})
                 <span className="meta">{p.text}</span>
               </li>
             ))}
