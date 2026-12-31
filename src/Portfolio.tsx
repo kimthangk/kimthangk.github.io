@@ -97,7 +97,7 @@ const groups: Group[] = [
         id: 'lewell-benchmark',
         title: 'LeWell’s internal benchmark',
         kind: 'Internal testing, in progress, 2026 – now',
-        summary: <>A broad agentic impact benchmark that measures how safe and helpful an AI agent is for users, built to test and improve LeWell’s well-being agent. It builds on research into personal agents, companion chatbots and well-being AI, including <A href="https://arxiv.org/abs/2610.20690">ImpactBench</A></>,
+        summary: <>A broad agentic impact benchmark that measures how safe and helpful an AI agent is for users, built to test and improve LeWell’s well-being agent. It builds on research on personal agents, companion chatbots and well-being AI, including <A href="https://arxiv.org/abs/2610.20690">ImpactBench</A></>,
         role: 'Led end to end: concept, benchmark design, build and pilot',
         outcome: (
           <ul className="facts">
