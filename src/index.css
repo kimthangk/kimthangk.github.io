@@ -458,3 +458,14 @@ html { scroll-behavior: smooth; }
 .pf-cards .pf-group, .pf-cards .case.glass, .pf-cards #open-source { scroll-margin-top: 80px; }
 @media (max-width: 600px) { .section-bar { top: 8px; gap: 0; padding: 4px; } .section-bar a { padding: 8px 4px; font-size: 0.8rem; } }
 @media print { .section-bar { display: none; } }
+
+/* Paper beside its text; on phones it stays stacked */
+@media (min-width: 641px) {
+  .pf-cards .with-paper { display: grid; grid-template-columns: minmax(0, 1fr) 224px; grid-template-rows: auto auto auto 1fr; column-gap: 24px; }
+  .with-paper .case-title, .with-paper .case-kind { grid-column: 1 / -1; }
+  .with-paper .paper-thumb { grid-column: 2; grid-row: 3 / -1; margin: 4px 0 0; align-self: start; }
+  .with-paper .paper-thumb img { width: 100%; height: auto; display: block; }
+  .with-paper .case-summary { grid-column: 1; grid-row: 3; margin: 0; }
+  .with-paper .case-facts { grid-column: 1; grid-row: 4; align-content: start; margin-top: 16px; }
+  .pf-cards .with-paper .case-facts div { grid-template-columns: 1fr; gap: 2px; }
+}

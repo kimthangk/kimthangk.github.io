@@ -97,7 +97,7 @@ const groups: Group[] = [
         id: 'lewell-benchmark',
         title: 'LeWell’s internal benchmark',
         kind: 'Internal testing, in progress, 2026 – now',
-        summary: <>A broad agentic impact benchmark that measures how safe and helpful an AI agent is for users, built to test and improve LeWell’s well-being agent. It builds on research into personal agents, companion chatbots and well-being AI, such as <A href="https://arxiv.org/abs/2610.20690">ImpactBench</A></>,
+        summary: <>A broad agentic impact benchmark that measures how safe and helpful an AI agent is for users, built to test and improve LeWell’s well-being agent. It builds on research into personal agents, companion chatbots and well-being AI, including <A href="https://arxiv.org/abs/2610.20690">ImpactBench</A></>,
         role: 'Led end to end: concept, benchmark design, build and pilot',
         outcome: (
           <ul className="facts">
@@ -111,9 +111,14 @@ const groups: Group[] = [
         id: 'jamai',
         title: 'JamAI',
         kind: 'Hackathon prototype (2nd runner-up), Bangkok Bank x MIT Media Lab AI & Robotics Hackathon, 2026',
-        summary: 'A handheld AI tutor that judges understanding from how students reason out loud, not from written answers, which AI can fake and which hide what students with learning disabilities know',
+        summary: 'A handheld AI tutor that asks students to explain their thinking out loud, so teachers see how each student reasons, not just the answer. It tackles two pain points: students cheating with AI, and students with learning disabilities who cannot show their understanding in written assignments',
         role: 'Framed the problem, designed the solution and set the team’s direction; the team built the prototype',
-        outcome: '2nd runner-up',
+        outcome: (
+          <ul className="facts">
+            <li>A working prototype, built at the hackathon: a talking tutor and a teacher’s dashboard</li>
+            <li>2nd runner-up</li>
+          </ul>
+        ),
         photos: {
           hero: { src: '/img/jamai-device.webp', alt: 'The JamAI tutor prototype held in a hand: a blue 3D-printed case with a smiling face in glasses on its screen', w: 1200, h: 900 },
           demo: { src: '/video/jamai-demo.mp4', poster: '/img/jamai-demo-poster.webp', alt: 'Demo: Tesla, the engineer tutor, asks before sharing with the teacher, then questions a student about why a guitar string’s pitch rises until he explains it himself, and the teacher sees his reasoning', w: 1280, h: 720 },
@@ -127,7 +132,7 @@ const groups: Group[] = [
               { src: '/img/jamai-dashboard.webp', alt: 'The teacher’s JamAI dashboard, showing each tutor’s sessions and the thinking moves found across the class', w: 800, h: 600 },
             ],
           ],
-          caption: 'The prototype, a tutoring demo, the award, the pitch, the printed case and the teacher’s view of each student’s reasoning',
+          caption: 'Top: the JamAI device and a tutoring demo. Bottom: the award, the pitch, the case being 3D printed, and the teacher’s view of how each student reasons',
         },
       },
     ],
@@ -164,8 +169,8 @@ const groups: Group[] = [
         title: 'Arts, activity and well-being in later life',
         kind: 'Population health research, UCL, 2022 – 2023',
         summary: 'A longitudinal analysis of how arts engagement and physical activity relate to well-being in adults over 50, with Daisy Fancourt’s group',
-        role: 'Led the analysis (Stata) and the manuscript; co-created a database of population studies on arts and health',
-        outcome: 'Presented at the 2023 Health Challenge Thailand Conference; the database is used by researchers across countries',
+        role: 'Led the analysis (Stata) and the manuscript',
+        outcome: 'Presented at the 2023 Health Challenge Thailand Conference; manuscript in preparation',
       },
       {
         id: 'giving',
@@ -183,13 +188,13 @@ const groups: Group[] = [
     projects: [
       {
         id: 'instagram',
-        title: 'Creating evidence-based content on living well',
+        title: 'Evidence-based content on living well',
         kind: <>Science communication, <A href="https://www.instagram.com/kimthangk/">@kimthangk</A></>,
         summary: 'Short talking videos that turn research on health and happiness into something people can use',
         role: 'Creator: ideas, scripts, filming and editing',
         outcome: (
           <ul className="facts">
-            <li>Influencing millions of viewers with practical, evidence-based ways to live well</li>
+            <li>Reaching millions of viewers with practical, evidence-based ways to live well</li>
             <li>100K+ followers in 40 days</li>
           </ul>
         ),
@@ -200,9 +205,7 @@ const groups: Group[] = [
 ]
 
 const openSource = [
-  { name: 'openreply', href: 'https://github.com/diwennee/openreply', text: 'two-link DM buttons, a follow-gate and keyword replies for a comment-to-DM tool (3.5K+ stars)' },
-  { name: 'buildwithclaude', href: 'https://github.com/davepoon/buildwithclaude', text: 'an animated desktop theme for a Claude Code extensions hub (3.8K+ stars)' },
-  { name: 'lil-agents-windows', href: 'https://github.com/kimthangk/lil-agents-windows', text: 'tiny AI companions that walk above the Windows taskbar' },
+  { name: 'openreply', href: 'https://github.com/diwennee/openreply', text: 'The open-source Manychat alternative (4.1K GitHub stars). Contributed two-link DM buttons, a follow gate and keyword replies to DMs' },
 ]
 
 function AppBadges() {
@@ -300,7 +303,7 @@ function Shots({ shots, captions, skipPhones, contentLinks }: { shots: Shot[]; c
 
 function Case({ p }: { p: Project }) {
   return (
-    <article id={p.id} className="case glass">
+    <article id={p.id} className={p.firstPage ? 'case glass with-paper' : 'case glass'}>
       <h3 className="case-title">{p.title}</h3>
       <p className="case-kind">{p.kind}</p>
       <p className="case-summary">{p.summary}</p>
@@ -421,6 +424,12 @@ function SectionBar() {
 }
 
 export default function Portfolio() {
+  // The page renders after load, so the browser misses links like /portfolio/#jamai
+  useEffect(() => {
+    const id = decodeURIComponent(location.hash.slice(1))
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
+  }, [])
+
   return (
     <div className="home pf-page">
       <div className="backdrop-fixed"><Backdrop /></div>
@@ -439,7 +448,7 @@ export default function Portfolio() {
         ))}
 
         <section id="open-source" className="glass">
-          <h2>Open source and side projects</h2>
+          <h2>Open source</h2>
           <ul className="list">
             {openSource.map((p) => (
               <li key={p.name}>
