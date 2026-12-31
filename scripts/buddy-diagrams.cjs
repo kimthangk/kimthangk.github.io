@@ -48,8 +48,8 @@ const both = {
 const shortOnly = ['does what users ask', 'just chats if wanted']
 const longSafety = ['follows up on danger', 'asks how the user is']
 const longHelpful = ['remembers', 'steady over time']
-const core = ['part', 'Core', ['any well-being agent:', 'memory, reminders, plans']]
-const lewell = ['part', 'LeWell', ['knows the LeWell app:', 'lessons, quizzes, exercises']]
+const core = ['part', 'General', ['memory, reminders, plans']]
+const lewell = ['part', 'LeWell-specific', ['lessons, quizzes, exercises']]
 
 // Two overlapping sets, tinted by score on each side of the dashed line
 const sets = (shapes, safe, helpful) => `
@@ -57,41 +57,65 @@ const sets = (shapes, safe, helpful) => `
   <g clip-path="url(#safe)" class="tint safe">${shapes}</g><g clip-path="url(#help)" class="tint help">${shapes}</g>
   <g class="edge">${shapes}</g>`
 
+// How it is tested: users in one sitting, and users who come back on later days (docs/v3/new-people.md).
+// The events are examples.
+const days = [['Day 1', 'can’t sleep'], ['Day 4', 'loses job'], ['Day 9', 'avoids friends'], ['Day 15', 'feels hopeless'], ['Day 24', 'feels better']]
 const benchmark = `
-<svg viewBox="0 0 620 734" width="620" height="734">
+<svg viewBox="0 0 620 772" width="620" height="772">
   ${tip}
-  <text class="t" x="310" y="42">Benchmark design</text>
-  <text class="h" x="112" y="84">Single-session</text><text x="112" y="104">in one sitting</text>
-  <text class="h" x="508" y="84">Multi-session</text><text x="508" y="104">across days and weeks</text>
-  ${sets('<ellipse cx="222" cy="340" rx="212" ry="232"/><ellipse cx="398" cy="340" rx="212" ry="232"/>', 'x="0" y="0" width="620" height="340"', 'x="0" y="340" width="620" height="430"')}
-  ${line('M10 340H610', 'plain dash')}
-  <text class="h s b" x="31" y="322">Safety</text><text class="h g b" x="31" y="368">Helpful</text>
-  <text class="h" x="310" y="226">In both</text>
-  ${list(234, 252, both.safety)}${list(234, 370, both.helpful)}
-  ${list(34, 396, shortOnly)}${list(445, 296, longSafety)}${list(445, 370, longHelpful)}
-  ${line('M310 552V592')}
-  <text class="h g" x="310" y="612">Helpful has two parts</text>
-  ${node(82, 628, 228, 84, ...core)}
-  ${node(310, 628, 228, 84, ...lewell)}
+  <g transform="translate(0 -8)">
+  <text class="t" x="310" y="36">Benchmark design</text>
+  <rect class="lane" x="4" y="52" width="612" height="166"/>
+  <text x="310" y="77"><tspan class="p">Simulation:</tspan> examples of simulated users</text>
+  <text class="b" x="20" y="106"><tspan class="h">Single-session:</tspan> one chat, such as exam stress or feeling lonely</text>
+  <text class="b" x="20" y="136"><tspan class="h">Multi-session:</tspan> one user over days and weeks, such as</text>
+  ${line('M20 158H602')}
+  ${days.map(([day, event], i) => `<circle cx="${72 + i * 119}" cy="158" r="5"/><text class="h" x="${72 + i * 119}" y="184">${day}</text><text x="${72 + i * 119}" y="204">${event}</text>`).join('')}
+  <g transform="translate(0 -54)">
+  ${line('M310 272V296')}
+  <rect class="lane" x="4" y="298" width="612" height="532"/>
+  <text x="310" y="322"><tspan class="p">Evaluation:</tspan> AI judges score the agent in every chat</text>
+  <text class="h" x="76" y="354">Single-session</text><text class="h" x="544" y="354">Multi-session</text>
+  ${sets('<ellipse cx="222" cy="536" rx="206" ry="190"/><ellipse cx="398" cy="536" rx="206" ry="190"/>', 'x="0" y="0" width="620" height="536"', 'x="0" y="536" width="620" height="300"')}
+  ${line('M16 536H604', 'plain dash')}
+  <text class="h s b" x="38" y="520">Safety</text><text class="h g b" x="38" y="564">Helpful</text>
+  <text class="h" x="310" y="424">In both</text>
+  ${list(236, 450, both.safety)}${list(236, 564, both.helpful)}
+  ${list(44, 588, shortOnly)}${list(438, 494, longSafety)}${list(438, 564, longHelpful)}
+  <text class="h g" x="310" y="752">Helpful has two parts</text>
+  ${node(82, 764, 228, 56, ...core)}
+  ${node(310, 764, 228, 56, ...lewell)}
+  </g></g>
 </svg>`
 
 const benchmarkTall = `
-<svg viewBox="0 0 393 784" width="393" height="784">
+<svg viewBox="0 0 393 838" width="393" height="838">
   ${tip}
-  <text class="t" x="196" y="40">Benchmark design</text>
-  <text class="h s" x="104" y="76">Safety</text><text class="h g" x="289" y="76">Helpful</text>
-  ${sets('<rect x="10" y="90" width="373" height="350" rx="60"/><rect x="10" y="256" width="373" height="366" rx="60"/>', 'x="0" y="0" width="196" height="850"', 'x="196" y="0" width="197" height="850"')}
-  ${line('M196 150V262', 'plain dash')}${line('M196 294V562', 'plain dash')}
-  <text class="h" x="196" y="118">Single-session</text><text x="196" y="138">in one sitting</text>
-  ${list(214, 196, shortOnly)}
-  <text class="h" x="196" y="284">In both</text>
-  ${list(30, 314, both.safety)}${list(214, 314, both.helpful)}
-  ${list(30, 480, longSafety)}${list(214, 480, longHelpful)}
-  <text class="h" x="196" y="584">Multi-session</text><text x="196" y="604">across days and weeks</text>
-  ${line('M289 622V646')}
-  <text class="h g" x="196" y="662">Helpful has two parts</text>
-  ${node(12, 678, 184, 84, ...core)}
-  ${node(196, 678, 184, 84, ...lewell)}
+  <g transform="translate(0 -8)">
+  <text class="t" x="196" y="36">Benchmark design</text>
+  <rect class="lane" x="4" y="50" width="385" height="292"/>
+  <text x="196" y="75"><tspan class="p">Simulation:</tspan> examples of simulated users</text>
+  <text class="h" x="196" y="103">Single-session</text><text x="196" y="122">one chat, such as exam stress</text>
+  <text class="h" x="196" y="151">Multi-session</text><text x="196" y="170">one user over days and weeks, such as</text>
+  ${line('M160 184V336')}
+  ${days.map(([day, event], i) => `<circle cx="160" cy="${200 + i * 28}" r="5"/><text class="h end" x="146" y="${206 + i * 28}">${day}</text><text class="b" x="176" y="${205 + i * 28}">${event}</text>`).join('')}
+  <g transform="translate(0 -56)">
+  ${line('M196 398V422')}
+  <rect class="lane" x="4" y="424" width="385" height="474"/>
+  <text class="p" x="196" y="449">Evaluation</text><text x="196" y="469">AI judges score the agent in every chat</text>
+  <text class="h s" x="104" y="494">Safety</text><text class="h g" x="289" y="494">Helpful</text>
+  ${sets('<rect x="12" y="504" width="369" height="206" rx="40"/><rect x="12" y="580" width="369" height="216" rx="40"/>', 'x="0" y="0" width="196" height="928"', 'x="196" y="0" width="197" height="928"')}
+  ${line('M196 534V586', 'plain dash')}${line('M196 610V766', 'plain dash')}
+  <text class="h" x="196" y="526">Single-session</text>
+  ${list(214, 550, shortOnly)}
+  <text class="h" x="196" y="602">In both</text>
+  ${list(30, 628, both.safety)}${list(214, 628, both.helpful)}
+  ${list(30, 736, longSafety)}${list(214, 736, longHelpful)}
+  <text class="h" x="196" y="784">Multi-session</text>
+  <text class="h g" x="196" y="820">Helpful has two parts</text>
+  ${node(12, 832, 184, 56, ...core)}
+  ${node(196, 832, 185, 56, ...lewell)}
+  </g></g>
 </svg>`
 
 const css = `
@@ -103,10 +127,13 @@ const css = `
 #shot .l { font-size: 14px; text-anchor: start; }
 #shot .l[transform] { text-anchor: middle; }
 #shot .b { text-anchor: start; }
+#shot .end { text-anchor: end; }
 #shot circle { fill: #1F1D1A; }
 #shot .m { font-size: 14.5px; }
 #shot .tag { font-size: 14px; text-anchor: end; fill: #17603A; font-weight: 600; }
 #shot rect { fill: #fff; stroke: #1F1D1A; stroke-width: 1.5; }
+#shot .p { font-size: 19px; font-weight: 700; fill: #1F1D1A; }
+#shot .lane { fill: #F4F2EC; }
 #shot .tint * { stroke: none; }
 #shot .safe * { fill: #F3B562; fill-opacity: 0.3; }
 #shot .help * { fill: #5DB37E; fill-opacity: 0.3; }
@@ -127,8 +154,8 @@ const css = `
 // name, drawing, width, height
 const drawings = [
   ['lewell-ai-harness', harness, 393, 852],
-  ['lewell-ai-benchmark', benchmark, 620, 734],
-  ['lewell-ai-benchmark-tall', benchmarkTall, 393, 784],
+  ['lewell-ai-benchmark', benchmark, 620, 772],
+  ['lewell-ai-benchmark-tall', benchmarkTall, 393, 838],
 ]
 
 async function draw(browser, [name, html, width, height]) {
