@@ -66,8 +66,8 @@ const benchmark = `
   <g transform="translate(0 -8)">
   <text class="t" x="310" y="36">Benchmark design</text>
   <rect class="lane" x="4" y="52" width="612" height="166"/>
-  <text x="310" y="77"><tspan class="p">Simulation:</tspan> examples of simulated users</text>
-  <text class="b" x="20" y="106"><tspan class="h">Single-session:</tspan> one chat, such as exam stress or feeling lonely</text>
+  <text x="310" y="77"><tspan class="p">Simulation:</tspan> example scenarios</text>
+  <text class="b" x="20" y="106"><tspan class="h">Single-session:</tspan> one chat, such as a student stressed before exams</text>
   <text class="b" x="20" y="136"><tspan class="h">Multi-session:</tspan> one user over days and weeks, such as</text>
   ${line('M20 158H602')}
   ${days.map(([day, event], i) => `<circle cx="${72 + i * 119}" cy="158" r="5"/><text class="h" x="${72 + i * 119}" y="184">${day}</text><text x="${72 + i * 119}" y="204">${event}</text>`).join('')}
@@ -94,8 +94,8 @@ const benchmarkTall = `
   <g transform="translate(0 -8)">
   <text class="t" x="196" y="36">Benchmark design</text>
   <rect class="lane" x="4" y="50" width="385" height="292"/>
-  <text x="196" y="75"><tspan class="p">Simulation:</tspan> examples of simulated users</text>
-  <text class="h" x="196" y="103">Single-session</text><text x="196" y="122">one chat, such as exam stress</text>
+  <text x="196" y="75"><tspan class="p">Simulation:</tspan> example scenarios</text>
+  <text class="h" x="196" y="103">Single-session</text><text x="196" y="122">one chat, such as a student stressed before exams</text>
   <text class="h" x="196" y="151">Multi-session</text><text x="196" y="170">one user over days and weeks, such as</text>
   ${line('M160 184V336')}
   ${days.map(([day, event], i) => `<circle cx="160" cy="${200 + i * 28}" r="5"/><text class="h end" x="146" y="${206 + i * 28}">${day}</text><text class="b" x="176" y="${205 + i * 28}">${event}</text>`).join('')}
