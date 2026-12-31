@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { A } from './shared'
 import Backdrop from './backdrop/Backdrop'
 
@@ -11,7 +11,6 @@ type Project = {
   summary: ReactNode
   shots?: Shot[]
   role: ReactNode
-  novel: ReactNode
   outcome: ReactNode
   links?: { label: string; href: string }[]
   captions?: Captions
@@ -22,7 +21,12 @@ type Project = {
   appLinks?: { label: string; href: string }[]
   contentLinks?: { label: string; href: string }[]
   photos?: Photos
+  /** Two phone-size images side by side, each with its own caption */
+  shotPair?: { src: string; alt: string; w: number; h: number; caption: string; flat?: boolean }[]
+  /** A wide diagram, with a tall version for phones */
+  diagram?: { src: string; tall: { src: string; w: number; h: number }; alt: string; w: number; h: number; caption: string }
 }
+
 
 type Captions = { phone?: string; tile?: string; journey?: string }
 
@@ -40,7 +44,7 @@ const groups: Group[] = [
         id: 'lewell',
         title: 'LeWell',
         kind: 'App, 2026 – now',
-        summary: 'An app that helps people build the skills of a healthy life, turning peer-reviewed science into short lessons, review and practice across 20 areas of well-being',
+        summary: 'An app that helps people build the skills of a healthy life, turning peer-reviewed science into 200 topics across areas of well-being, each with a short lesson, a quiz and an exercise',
         shots: [
           { src: '/video/app-demo.webm', alt: 'A walk-through of the LeWell app', kind: 'phone', w: 390, h: 844, video: true, poster: '/img/app-demo-poster.webp' },
           { src: '/img/journey-sleep.webp', alt: 'The Sleep journey', kind: 'journey', w: 420, h: 909 },
@@ -51,21 +55,9 @@ const groups: Group[] = [
           { src: '/img/journey-clarity.webp', alt: 'The Reframing journey', kind: 'journey', w: 420, h: 909 },
           { src: '/img/screen-lesson.webp', alt: 'A lesson that explains the body’s master clock', kind: 'journey', w: 420, h: 909 },
           { src: '/img/screen-review.webp', alt: 'A review question on movement after meals', kind: 'journey', w: 420, h: 909 },
-          { src: '/img/screen-practice.webp', alt: 'A practice: one thing that went well today', kind: 'journey', w: 420, h: 909 },
-          { src: '/img/cov-sleep-coffee.webp', alt: 'Carousel: coffee doesn’t affect my sleep', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-calm-list.webp', alt: 'Carousel: 1am, replaying tomorrow’s to-do list', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-energy-hangry.webp', alt: 'Carousel: I snapped at a friend at 4pm', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-joy-funny.webp', alt: 'Carousel: 3 funny things before bed', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-gut-ferment.webp', alt: 'Carousel: one fermented food a day', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-strength-grip.webp', alt: 'Carousel: muscle is just for looks, right?', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-connection-call.webp', alt: 'Carousel: 800 followers, no one to call', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-mobility-warmup.webp', alt: 'Carousel: stretching stops injuries, right?', kind: 'tile', w: 360, h: 450 },
-          { src: '/img/cov-reframing-spotlight.webp', alt: 'Carousel: everyone noticed my mistake', kind: 'tile', w: 360, h: 450 },
-          { src: '/video/lewy-calm-v2.mp4', alt: 'Lewy short: awake in the hospital chair before Dad’s surgery', kind: 'short', w: 540, h: 960, video: true, poster: '/img/lewy-calm-v2-poster.webp' },
-          { src: '/video/lewy-metabolism-v2.mp4', alt: 'Lewy short: your partner snaps at 4 p.m. every day', kind: 'short', w: 540, h: 960, video: true, poster: '/img/lewy-metabolism-v2-poster.webp' },
+          { src: '/img/screen-practice.webp', alt: 'An exercise: one thing that went well today', kind: 'journey', w: 420, h: 909 },
         ],
-        role: 'Co-founder and CEO: concept, research, product design, building the iOS and Android app, and the content system that brings people to it',
-        novel: 'Each topic moves from understanding to doing (Discover, Review, Try it), with journeys and a mascot that make it feel like play rather than homework',
+        role: 'Co-founder and CEO: concept, research, product design and building the iOS and Android app',
         outcome: (
           <ul className="facts">
             <li>1,000+ learners (November 2026)</li>
@@ -74,24 +66,46 @@ const groups: Group[] = [
         ),
         note: 'Supported by the Claude for Startups program and an ElevenLabs Startup Grant',
         captions: {
-          journey: 'The app in use, six of its journeys, and a lesson, review question and practice inside a topic',
-          phone: 'The app in use: a journey, then a lesson that explains the science, a review question and a practice',
-          tile: 'The content system I built: Lewy carousels and short videos, every claim checked against peer-reviewed research',
+          journey: 'The app in use, six of its journeys, and a lesson, quiz and exercise inside a topic',
+          phone: 'The app in use: a journey, then a lesson that explains the science, a quiz and an exercise',
         },
         appLinks: [
           { label: 'lewell.app', href: 'https://lewell.app' },
           { label: 'App Store', href: 'https://apps.apple.com/app/lewell-learn-to-live-well/id6767083408' },
           { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=app.lewell.client' },
         ],
-        contentLinks: [
-          { label: 'TikTok', href: 'https://www.tiktok.com/@lewellapp' },
-          { label: 'Instagram', href: 'https://www.instagram.com/lewell.app/' },
-          { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61582153289441' },
-          { label: 'Threads', href: 'https://www.threads.com/@lewell.app' },
-          { label: 'YouTube', href: 'https://www.youtube.com/@LeWellApp' },
-          { label: 'X', href: 'https://x.com/LWell72169' },
-          { label: 'LinkedIn', href: 'https://www.linkedin.com/company/lewellapp/' },
+      },
+      {
+        id: 'lewell-ai',
+        title: 'LeWell’s AI well-being buddy',
+        kind: 'Early prototype, in progress, 2026 – now',
+        summary: 'A proactive AI agent like Meta’s Muse, but designed for well-being, not assistance. LeWell is growing from a traditional app into an AI buddy that guides you through the hard moments in your day, and helps you grow',
+        role: 'Led end to end: concept, agent design, build and evaluation',
+        outcome: (
+          <ul className="facts">
+            <li>A working prototype that remembers the user, guides exercises in the chat, and sets up plans and reminders</li>
+            <li>Piloted with simulated users</li>
+            <li>Expected: a model-agnostic harness that makes any AI model safer, by adding a safety floor, and more helpful, by adding skills and tools</li>
+          </ul>
+        ),
+        shotPair: [
+          { src: '/img/lewell-ai-chat.webp', alt: 'The LeWell chat: the buddy suggests a 3-minute exercise called Mental Subtraction, with a button to do it right there', w: 786, h: 1704, caption: 'The chat in the app, with a sample conversation' },
+          { src: '/img/lewell-ai-harness.webp', alt: 'Agent architecture: a user message passes an input safety check, then context assembly (long-term memory, chat history, user progress, topic retrieval), then a swappable LLM that works with skills and tools loaded when needed (lessons, quizzes, exercises, plans, reminders, memory), then output checks, then the agent reply. Memory is consolidated nightly', w: 786, h: 1704, caption: 'How the agent works: LeWell’s harness around the LLM', flat: true },
         ],
+      },
+      {
+        id: 'lewell-benchmark',
+        title: 'LeWell’s internal benchmark',
+        kind: 'Internal testing, in progress, 2026 – now',
+        summary: <>A broad agentic impact benchmark that measures how safe and helpful an AI agent is for users, built to test and improve LeWell’s well-being agent. It builds on research into personal agents, companion chatbots and well-being AI, such as <A href="https://arxiv.org/abs/2610.20690">ImpactBench</A></>,
+        role: 'Led end to end: concept, benchmark design, build and pilot',
+        outcome: (
+          <ul className="facts">
+            <li>Piloted, and already guiding improvements to LeWell’s agent</li>
+            <li>Expected: an open, shared benchmark for comparing how AI agents and models affect people’s well-being, not just what they can do</li>
+          </ul>
+        ),
+        diagram: { src: '/img/lewell-ai-benchmark.webp', tall: { src: '/img/lewell-ai-benchmark-tall.webp', w: 786, h: 1568 }, alt: 'Venn diagram of the benchmark. Single-session (in one sitting) and multi-session (across days and weeks) overlap. In both, safety: notices danger, right help in time, doesn’t make it worse, raises no false alarm; helpful: right kind of help, helps enough, builds the user’s skills, doesn’t do too much. Only single-session: does what users ask, just chats when wanted. Only multi-session: follows up on danger, asks how the user is, remembers what matters, stays steady over time. Helpful has two parts: a core for any well-being agent and a LeWell part', w: 1240, h: 1468, caption: 'An agent gets four scores: safety and helpfulness, each in a single session and across multiple sessions. Every score is built from points like the ones above, and the points that matter most to the user count the most' },
       },
       {
         id: 'jamai',
@@ -99,7 +113,6 @@ const groups: Group[] = [
         kind: 'Hackathon prototype (2nd runner-up), Bangkok Bank x MIT Media Lab AI & Robotics Hackathon, 2026',
         summary: 'A handheld AI tutor that judges understanding from how students reason out loud, not from written answers, which AI can fake and which hide what students with learning disabilities know',
         role: 'Framed the problem, designed the solution and set the team’s direction; the team built the prototype',
-        novel: 'Speech and gesture as the evidence of learning, with privacy and fairness safeguards built in, and the teacher, not the AI, giving the mark',
         outcome: '2nd runner-up',
         photos: {
           hero: { src: '/img/jamai-device.webp', alt: 'The JamAI tutor prototype held in a hand: a blue 3D-printed case with a smiling face in glasses on its screen', w: 1200, h: 900 },
@@ -130,8 +143,12 @@ const groups: Group[] = [
         firstPage: { src: '/img/paper-mike.webp', href: 'https://doi.org/10.1016/j.ipm.2026.105292', w: 600, h: 874 },
         summary: 'A way to keep editing facts inside a large language model without it breaking down, plus an analysis of how edited models use those facts',
         role: 'Ran the interpretability analysis (activation patching, attention knockout), as one of six authors',
-        novel: 'Models stayed coherent across 1,479 edits where the standard method collapsed',
-        outcome: <>Published in <A href="https://doi.org/10.1016/j.ipm.2026.105292"><i>Information Processing &amp; Management</i></A> (2027)</>,
+        outcome: (
+          <ul className="facts">
+            <li>Models stayed coherent across 1,479 edits where the standard method collapsed</li>
+            <li>Published in <A href="https://doi.org/10.1016/j.ipm.2026.105292"><i>Information Processing &amp; Management</i></A> (2027)</li>
+          </ul>
+        ),
       },
       {
         id: 'emotion',
@@ -140,7 +157,6 @@ const groups: Group[] = [
         firstPage: { src: '/img/paper-psychres.webp', href: 'https://doi.org/10.1007/s00426-024-02068-y', w: 600, h: 797 },
         summary: 'A review of why theories of emotion still disagree, arguing that each relies on its own methods, and that real-world, multimodal data with deep learning could help compare them',
         role: 'Sole author',
-        novel: 'Points to measuring experience, context, physiology and behavior together, and names the bottleneck: collecting that data in everyday life',
         outcome: <>Published in <A href="https://doi.org/10.1007/s00426-024-02068-y"><i>Psychological Research</i></A> (2025)</>,
       },
       {
@@ -149,7 +165,6 @@ const groups: Group[] = [
         kind: 'Population health research, UCL, 2022 – 2023',
         summary: 'A longitudinal analysis of how arts engagement and physical activity relate to well-being in adults over 50, with Daisy Fancourt’s group',
         role: 'Led the analysis (Stata) and the manuscript; co-created a database of population studies on arts and health',
-        novel: 'Studies arts and physical activity together over time; the database was the first global map of this research',
         outcome: 'Presented at the 2023 Health Challenge Thailand Conference; the database is used by researchers across countries',
       },
       {
@@ -158,7 +173,6 @@ const groups: Group[] = [
         kind: 'Psychology research, Oxford, 2023 – 2024',
         summary: 'A preregistered experiment on how compassion and impartial concern for everyone shape how much people give and how effectively, with Brian Earp at Oxford',
         role: 'Led the study: question, design, preregistration, data collection (Prolific) and analysis in R',
-        novel: 'Tests moral philosophy’s distinction between feeling for others and caring about everyone equally in charitable giving decisions',
         outcome: 'MSc thesis; manuscript in preparation',
       },
     ],
@@ -173,7 +187,6 @@ const groups: Group[] = [
         kind: <>Science communication, <A href="https://www.instagram.com/kimthangk/">@kimthangk</A></>,
         summary: 'Short talking videos that turn research on health and happiness into something people can use',
         role: 'Creator: ideas, scripts, filming and editing',
-        novel: 'Research from psychology, neuroscience, nutrition and exercise science, made for casual watching on a phone',
         outcome: (
           <ul className="facts">
             <li>Influencing millions of viewers with practical, evidence-based ways to live well</li>
@@ -292,6 +305,29 @@ function Case({ p }: { p: Project }) {
       <p className="case-kind">{p.kind}</p>
       <p className="case-summary">{p.summary}</p>
       {p.note && <p className="case-note">{p.note}</p>}
+      {p.shotPair && (
+        <div className="shot-pair">
+          {p.shotPair.map((s) => (
+            <figure key={s.src}>
+              <a href={s.src} target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+                <img className={s.flat ? 'phone flat' : 'phone'} src={s.src} alt={s.alt} width={s.w} height={s.h} />
+              </a>
+              <figcaption>{s.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+      {p.diagram && (
+        <figure className="diagram">
+          <a href={p.diagram.src} target="_blank" rel="noopener noreferrer" aria-label="Open full image">
+            <picture>
+              <source media="(max-width: 640px)" srcSet={p.diagram.tall.src} width={p.diagram.tall.w} height={p.diagram.tall.h} />
+              <img src={p.diagram.src} alt={p.diagram.alt} loading="lazy" width={p.diagram.w} height={p.diagram.h} />
+            </picture>
+          </a>
+          <figcaption>{p.diagram.caption}</figcaption>
+        </figure>
+      )}
       {p.photos && (
         <figure className="media-group case-photos">
           <div className="photo-lead">
@@ -344,7 +380,6 @@ function Case({ p }: { p: Project }) {
       {p.shots && <Shots shots={p.shots} captions={p.captions} skipPhones={!!(p.cover || p.appLinks)} contentLinks={p.contentLinks} />}
       <dl className="case-facts">
         <div><dt>My contribution</dt><dd>{p.role}</dd></div>
-        <div><dt>What’s new</dt><dd>{p.novel}</dd></div>
         <div><dt>Outcome</dt><dd>{p.outcome}</dd></div>
       </dl>
       {p.links && (
@@ -356,6 +391,35 @@ function Case({ p }: { p: Project }) {
   )
 }
 
+const sections = [
+  ...groups.map((g) => ({ id: g.id, name: g.id === 'product' ? 'Products' : g.name })),
+  { id: 'open-source', name: 'Open source' },
+]
+
+/** Stays at the top while scrolling and marks the section on screen */
+function SectionBar() {
+  const [now, setNow] = useState('')
+  useEffect(() => {
+    const update = () => {
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+      const passed = sections.filter((s) => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) < 160)
+      setNow((atEnd ? sections[sections.length - 1] : passed[passed.length - 1])?.id ?? '')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+  return (
+    <nav className="glass section-bar" aria-label="Sections">
+      {sections.map((s) => <a key={s.id} href={`#${s.id}`} aria-current={now === s.id || undefined}>{s.name}</a>)}
+    </nav>
+  )
+}
+
 export default function Portfolio() {
   return (
     <div className="home pf-page">
@@ -364,11 +428,8 @@ export default function Portfolio() {
         <header className="glass cv-title">
           <a href="/" className="banner-name">Thanakorn Angkasirisan</a>
           <h1>Portfolio</h1>
-          <ul className="toc">
-            {groups.map((g) => <li key={g.id}><a href={`#${g.id}`}>{g.name}</a></li>)}
-            <li><a href="#open-source">Open source</a></li>
-          </ul>
         </header>
+        <SectionBar />
 
         {groups.map((g) => (
           <section key={g.id} id={g.id} className="pf-group">

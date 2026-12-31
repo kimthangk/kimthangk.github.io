@@ -164,7 +164,6 @@ h3 { font-size: 1.05rem; font-weight: 600; margin: 32px 0 6px; }
 @media (max-width: 600px) { .skills div { grid-template-columns: 1fr; gap: 2px; } .row-head { flex-direction: column; gap: 0; } }
 
 /* Portfolio case studies */
-.toc { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.95rem; }
 .case { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); scroll-margin-top: 24px; }
 .case h2 { font-size: 1.6rem; margin-bottom: 2px; }
 .case-kind { color: var(--muted); font-size: 0.95rem; margin: 0 0 12px; }
@@ -427,10 +426,35 @@ html { scroll-behavior: smooth; }
 .pf-cards .case-facts { grid-template-columns: 1fr; gap: 14px; }
 .pf-cards .case-facts div { border-top-color: rgba(255, 255, 255, 0.3); }
 .pf-cards .case-facts dd, .pf-cards .case-facts li { color: #e6e2d8; }
-.pf-cards .toc { margin-top: 12px; }
 .pf-cards .phone, .pf-cards .nine, .pf-cards .short, .pf-cards .tile, .pf-cards .card, .pf-cards .ig-shot img, .pf-cards .paper-thumb img, .pf-cards .photo { border-color: rgba(255, 255, 255, 0.14); }
 .pf-cards .nine { background: rgba(255, 255, 255, 0.14); }
 .pf-cards .app-row, .pf-cards .content-row { max-width: none; }
 @media (max-width: 760px) { .pf-cards .case-facts { grid-template-columns: 1fr; gap: 14px; } }
 @media (max-width: 600px) { .pf-cards .case.glass { padding: 20px 16px; } }
 .home-cards section.pf-group { padding: 0; }
+
+/* Two phone-size images side by side, each with its own caption */
+.shot-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; margin-top: 24px; }
+.shot-pair figure { margin: 0; }
+.shot-pair .phone { width: 100%; height: auto; aspect-ratio: auto; display: block; }
+.shot-pair figcaption { margin-top: 10px; font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 640px) {
+  .shot-pair { grid-template-columns: minmax(0, 1fr); }
+  .shot-pair .phone { max-width: 300px; margin: 0 auto; }
+}
+
+/* A wide diagram, with a tall version on phones */
+.diagram { margin: 24px 0 0; }
+.diagram img { display: block; width: 100%; height: auto; }
+.shot-pair .flat { border-radius: 0; box-shadow: none; border: 0; }
+.diagram figcaption { margin-top: 10px; font-size: 0.85rem; line-height: 1.45; }
+@media (max-width: 640px) { .diagram img { max-width: 300px; margin: 0 auto; } }
+
+/* Portfolio sections: stays at the top while scrolling */
+.section-bar { position: sticky; top: 12px; z-index: 10; display: flex; justify-content: space-between; gap: 4px; padding: 6px; border-radius: 16px; background: rgba(20, 24, 38, 0.86); }
+.section-bar a { flex: 1; padding: 8px 10px; border-radius: 11px; font-size: 0.95rem; line-height: 1.3; text-align: center; white-space: nowrap; text-decoration: none; }
+.section-bar a:hover { background: rgba(255, 255, 255, 0.08); }
+.section-bar a[aria-current] { background: rgba(255, 255, 255, 0.16); color: #fff; }
+.pf-cards .pf-group, .pf-cards .case.glass, .pf-cards #open-source { scroll-margin-top: 80px; }
+@media (max-width: 600px) { .section-bar { top: 8px; gap: 0; padding: 4px; } .section-bar a { padding: 8px 4px; font-size: 0.8rem; } }
+@media print { .section-bar { display: none; } }
