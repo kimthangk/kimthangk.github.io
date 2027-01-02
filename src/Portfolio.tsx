@@ -83,14 +83,13 @@ const groups: Group[] = [
         role: 'Led end to end: concept, agent design, build and evaluation',
         outcome: (
           <ul className="facts">
-            <li>A working prototype that remembers the user, guides exercises in the chat, and sets up plans and reminders</li>
-            <li>Preliminary results with simulated users: safer in single sessions than the same AI model without the harness, and more helpful with LeWell’s lessons, quizzes and exercises</li>
-            <li>Next: a model-agnostic harness that does this for any AI model</li>
+            <li>Preliminary results suggest it is safer and more helpful than the same AI model alone</li>
+            <li>Next: a model-agnostic harness that makes any AI model safer and more helpful</li>
           </ul>
         ),
         shotPair: [
           { src: '/img/lewell-ai-chat.webp', alt: 'The LeWell chat: the buddy suggests a 3-minute exercise called Mental Subtraction, with a button to do it right there', w: 786, h: 1704, caption: 'The chat in the app, with a sample conversation' },
-          { src: '/img/lewell-ai-harness.webp', alt: 'Agent architecture: a user message passes an input safety check, then context assembly (long-term memory, chat history, user progress, topic retrieval), then a swappable LLM that works with skills and tools loaded when needed (lessons, quizzes, exercises, plans, reminders, memory), then output checks, then the agent reply. Memory is consolidated nightly', w: 786, h: 1704, caption: 'How the agent works: LeWell’s harness around the LLM', flat: true },
+          { src: '/img/lewell-ai-harness.webp', alt: 'Agent architecture: a user message passes an input safety check, where crisis keywords bring up local help numbers, then context assembly (memory, chat history, progress, topic retrieval), then a swappable LLM that works with skills and tools (lessons, quizzes, exercises, plans, reminders, memory, help numbers), then output checks that cut unsafe details and add a help number when in danger, then the agent reply. Memory is updated nightly', w: 786, h: 1704, caption: 'How the agent works: LeWell’s harness around the LLM', flat: true },
         ],
       },
       {

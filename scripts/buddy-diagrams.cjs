@@ -23,18 +23,15 @@ const harness = `
   <text class="t" x="196" y="40">Agent architecture</text>
   <rect class="group" x="40" y="136" width="343" height="620"/>
   <text class="tag" x="373" y="157">Harness</text>
-  ${node(56, 64, 216, 44, 'io', 'User message')}
-  ${node(56, 170, 216, 84, 'guard', 'Input safety check', ['AI classifier', 'and crisis keywords'])}
-  ${node(56, 288, 216, 84, '', 'Context assembly', ['memory, chat history,', 'progress, topic retrieval'])}
-  ${node(56, 406, 216, 84, 'model', 'LLM', ['swappable: Claude', 'Haiku 5.5, GPT-6 Luna'])}
-  ${node(56, 530, 216, 84, '', 'Skills and tools', ['lessons, quizzes, exercises,', 'plans, reminders, memory'])}
-  ${node(56, 654, 216, 84, 'guard', 'Output checks', ['rewrite once,', 'then cut unsafe parts'])}
-  ${node(56, 788, 216, 44, 'io', 'Agent reply')}
-  ${node(292, 288, 84, 84, 'guard', 'Crisis', ['reply with', 'help lines'])}
-  ${line('M164 108V168')}${line('M164 254V286')}${line('M164 372V404')}
-  ${line('M164 492V528', 'both')}${line('M164 614V652')}${line('M164 738V786')}
-  ${line('M272 212H334V286')}<text class="l" x="280" y="204">high risk</text>
-  ${line('M334 372V810H274')}
+  ${node(56, 64, 311, 44, 'io', 'User message')}
+  ${node(56, 170, 311, 84, 'guard', 'Input safety check', ['crisis keywords bring up', 'local help numbers'])}
+  ${node(56, 288, 311, 84, '', 'Context assembly', ['memory, chat history,', 'progress, topic retrieval'])}
+  ${node(56, 406, 311, 84, 'model', 'LLM', ['swappable: Claude', 'Haiku 5.5, GPT-6 Luna'])}
+  ${node(56, 530, 311, 84, '', 'Skills and tools', ['lessons, quizzes, exercises, plans,', 'reminders, memory, help numbers'])}
+  ${node(56, 654, 311, 84, 'guard', 'Output checks', ['cut unsafe details,', 'add a help number when in danger'])}
+  ${node(56, 788, 311, 44, 'io', 'Agent reply')}
+  ${line('M211 108V168')}${line('M211 254V286')}${line('M211 372V404')}
+  ${line('M211 492V528', 'both')}${line('M211 614V652')}${line('M211 738V786')}
   ${line('M56 810H20V330H54', 'dash')}
   <text class="l" transform="translate(14 570) rotate(-90)" text-anchor="middle">nightly memory update</text>
 </svg>`
