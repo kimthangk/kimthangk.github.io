@@ -84,8 +84,8 @@ const groups: Group[] = [
         outcome: (
           <ul className="facts">
             <li>A working prototype that remembers the user, guides exercises in the chat, and sets up plans and reminders</li>
-            <li>Piloted with simulated users</li>
-            <li>Expected: a model-agnostic harness that makes any AI model safer, by adding a safety floor, and more helpful, by adding skills and tools</li>
+            <li>Preliminary results with simulated users: safer in single sessions than the same AI model without the harness, and more helpful with LeWell’s lessons, quizzes and exercises</li>
+            <li>Next: a model-agnostic harness that does this for any AI model</li>
           </ul>
         ),
         shotPair: [
